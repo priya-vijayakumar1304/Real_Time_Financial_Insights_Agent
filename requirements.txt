@@ -1,0 +1,9 @@
+langchain
+groq
+chromadb
+fastapi
+uvicorn
+yfinance
+feedparser
+requests
+streamlit

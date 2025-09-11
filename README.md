@@ -15,31 +15,35 @@ This project is an end-to-end showcase of Generative AI + Agentic AI in action.
 
 ## 2. High-Level Architecture
 
+```text
+
+
                 ┌───────────────────────┐
                 │   User Interface      │
-                │ (Streamlit / Web App) │
+                │     (Streamlit)       │
                 └──────────┬────────────┘
                            │
-                ┌──────────▼────────────┐
-                │   FastAPI Backend     │
-                │  (LangChain Orchestration) │
-                └──────────┬────────────┘
+                ┌──────────▼──────────────┐
+                │   FastAPI Backend       │
+                │(LangChain Orchestration)│
+                └──────────┬──────────────┘
                            │
         ┌──────────────────┼──────────────────────┐
         │                  │                      │
 ┌───────▼───────┐   ┌──────▼────────┐    ┌───────▼─────────┐
-│ Live Market    │   │ News & RSS    │    │ Portfolio Mgmt  │
-│ Data Fetcher   │   │ Summarizer    │    │ Alerts & Actions│
-│ (Alpha Vantage │   │ (RAG + Groq)  │    │ (Agent Logic)   │
+│ Live Market   │   │ News & RSS    │    │ Portfolio Mgmt  │
+│ Data Fetcher  │   │ Summarizer    │    │ Alerts & Actions│
+│(Alpha Vantage)│   │ (RAG + Groq)  │    │ (Agent Logic)   │
 └───────────────┘   └───────────────┘    └─────────────────┘
                            │
                            ▼
                     ┌──────────────┐
-                    │ Vector DB     │
-                    │ (ChromaDB or  │
-                    │   FAISS)      │
+                    │ Vector DB    │
+                    │ (ChromaDB or │
+                    │   FAISS)     │
                     └──────────────┘
 
+```
 
 ## 3. Folder Structure
 
@@ -99,7 +103,9 @@ Real_Time_Financial_Insights_Agent/
     ├── test_stock_data.py
     ├── test_rss_ingestion.py
     └── test_rag.py
+---
 
+``` 
 
 ## 4. Tech Stack used:
 
@@ -111,3 +117,5 @@ Data Source for News - RSS feeds (Yahoo Finance, CNBC, MarketWatch)
 Backend API - FastAPI
 Frontend - Streamlit
 Deployment - AWS Free Tier
+
+

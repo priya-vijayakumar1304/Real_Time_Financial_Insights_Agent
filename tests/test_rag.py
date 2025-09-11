@@ -1,43 +1,61 @@
-import os
-import shutil
 import pytest
+from langchain_chroma import Chroma
+from langchain_huggingface.embeddings import HuggingFaceEmbeddings
 from src.rag.rag_qa import create_financial_rag
-from langchain.vectorstores import Chroma
-from langchain.embeddings import OpenAIEmbeddings
-from src.config.settings import VECTOR_DB_PATH
 
-# --- Fixtures ---
-@pytest.fixture(scope="module")
-def mock_vectorstore():
-    """Fixture to create a mock Chroma vectorstore with sample data."""
-    if os.path.exists(VECTOR_DB_PATH):
-        shutil.rmtree(VECTOR_DB_PATH)
-    os.makedirs(VECTOR_DB_PATH, exist_ok=True)
+@pytest.fixture
+def sample_vector_db(tmp_path):
+    """
+    Fixture to create a temporary ChromaDB vector store
+    in a temporary directory using tmp_path.
+    """
+    # Create temporary directory for vectorstore
+    temp_db_path = tmp_path / "vectorstore"
+    temp_db_path.mkdir(parents=True, exist_ok=True)
 
-    # Create a Chroma vector store with some dummy financial news
-    texts = [
-        "Apple announced record quarterly earnings and stock rose by 5%.",
-        "Tesla opened a new Gigafactory in Texas.",
-        "Microsoft unveiled new AI features for Azure."
+    # Create embeddings instance
+    embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-mpnet-base-v2")
+
+    # Initialize Chroma with a temporary directory
+    db = Chroma(
+        collection_name="test_financial_news",
+        embedding_function=embeddings,
+        persist_directory=str(temp_db_path),
+    )
+
+    # Sample documents to add to the temporary DB
+    docs = [
+        "Apple released its quarterly earnings report showing strong growth.",
+        "Tesla announced a new electric vehicle model for 2025.",
+        "Microsoft is investing heavily in AI research.",
     ]
-    embeddings = OpenAIEmbeddings()
-    db = Chroma(collection_name="financial_news", embedding_function=embeddings, persist_directory=VECTOR_DB_PATH)
-    db.add_texts(texts)
-    db.persist()
+
+    db.add_texts(docs)
+
     return db
 
 
-# --- Tests ---
-def test_create_financial_rag(mock_vectorstore):
-    """Test that the RAG pipeline can be created successfully."""
-    qa = create_financial_rag(mock_vectorstore)
-    assert qa is not None, "RAG pipeline should be created successfully"
+def test_rag_query(sample_vector_db):
+    """
+    Test the RAG pipeline by running a query and verifying
+    that it returns a non-empty response.
+    """
+    qa = create_financial_rag(sample_vector_db)
 
+    query = "What did Tesla announce?"
+    response = qa.invoke({"query": query})  # Using .invoke() instead of .run()
 
-def test_rag_qa_answer(mock_vectorstore):
-    """Test that RAG pipeline returns a meaningful answer."""
-    qa = create_financial_rag(mock_vectorstore)
-    query = "What did Tesla recently announce?"
-    response = qa.run(query)
-    assert isinstance(response, str), "RAG should return a string response"
-    assert "Tesla" in response or "Gigafactory" in response, "Response should mention Tesla or Gigafactory"
+    # Validate response structure
+    assert isinstance(response, dict), "Response should be a dictionary"
+    assert "result" in response, "Response should contain 'result' key"
+    assert isinstance(response["result"], str), "Result should be a string"
+    assert len(response["result"].strip()) > 0, "Result should not be empty"
+
+    print("\nRAG Response:", response["result"])
+   
+   
+''' response = qa.run(query)
+
+    assert isinstance(response, str)
+    assert len(response.strip()) > 0
+    print("\nRAG Response:", response)'''

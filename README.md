@@ -8,10 +8,10 @@ This project is an end-to-end showcase of Generative AI + Agentic AI in action.
 
 ## 1. Core Features:
 
-    1. Real-time Stock Prices - Fetch live stock data (e.g., AAPL, TSLA, NIFTY, BTC)
-    2. Financial News Summarization - Ingest live RSS feeds & summarize with RAG
-    3. Portfolio Tracking - Track a list of tickers & notify users about changes
-    4. Natural Language Q&A - “What’s happening with Tesla today?” → Context-aware response
+1. Real-time Stock Prices - Fetch live stock data (e.g., AAPL, TSLA, NIFTY, BTC)
+2. Financial News Summarization - Ingest live RSS feeds & summarize with RAG
+3. Portfolio Tracking - Track a list of tickers & notify users about changes
+4. Natural Language Q&A - “What’s happening with Tesla today?” → Context-aware response
 
 ## 2. High-Level Architecture
 
@@ -109,13 +109,13 @@ Real_Time_Financial_Insights_Agent/
 
 ## 4. Tech Stack used:
 
-Language Model	- Groq
-Orchestration - LangChain
-Vector Database	ChromaDB (local)[ps:can try with FAISS (scalable) too]
-Data Source for Stocks - Alpha Vantage (free tier)
-Data Source for News - RSS feeds (Yahoo Finance, CNBC, MarketWatch)
-Backend API - FastAPI
-Frontend - Streamlit
-Deployment - AWS Free Tier
+- Language Model	- Groq
+- Orchestration - LangChain
+- Vector Database	ChromaDB (local)[ps:can try with FAISS (scalable) too]
+- Data Source for Stocks - Alpha Vantage (free tier)
+- Data Source for News - RSS feeds (Yahoo Finance, CNBC, MarketWatch)
+- Backend API - FastAPI
+- Frontend - Streamlit
+- Deployment - AWS Free Tier
 
 

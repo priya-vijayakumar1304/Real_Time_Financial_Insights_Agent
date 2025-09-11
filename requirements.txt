@@ -9,5 +9,9 @@ requests
 streamlit
 ipykernel
 langchain_community
-langchain_groq
 dotenv
+pytest
+langchain-groq
+langchain-huggingface
+sentence_transformers
+langchain-chroma

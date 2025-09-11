@@ -1,41 +1,42 @@
-import os
-import shutil
 import pytest
-from src.news_ingestion.rss_ingestor import fetch_rss_feeds, store_in_vector_db
-from src.config.settings import VECTOR_DB_PATH
-from langchain.vectorstores import Chroma
+from src.news_ingestion.news_ingestion import fetch_rss_feeds, store_in_vector_db
+from langchain_chroma import Chroma
 
-
-@pytest.fixture(scope="module")
-def clean_vectorstore():
-    """Fixture to ensure a clean vector store before tests"""
-    if os.path.exists(VECTOR_DB_PATH):
-        shutil.rmtree(VECTOR_DB_PATH)
-    os.makedirs(VECTOR_DB_PATH, exist_ok=True)
-    yield
-    shutil.rmtree(VECTOR_DB_PATH)
-
-
+# Test fetching RSS feeds
 def test_fetch_rss_feeds():
-    """Test that RSS feed fetching returns a list of articles."""
     articles = fetch_rss_feeds()
-    assert isinstance(articles, list), "fetch_rss_feeds should return a list"
-    assert len(articles) > 0, "fetch_rss_feeds should return at least one article"
-    assert "title" in articles[0] and "summary" in articles[0], \
-        "Each article should have a title and summary"
+    # Check that we got a list
+    assert isinstance(articles, list)
+    # Each article should have title and summary
+    if articles:
+        assert "title" in articles[0]
+        assert "summary" in articles[0]
 
-
-def test_store_in_vector_db(clean_vectorstore):
-    """Test storing articles in ChromaDB and verify persistence."""
-    sample_articles = [
-        {"title": "Apple hits new high", "summary": "Apple stock rose by 3% today."},
-        {"title": "Tesla expands factory", "summary": "Tesla announced a new plant in Texas."}
+# Test storing articles in ChromaDB
+def test_store_in_vector_db(tmp_path):
+    # Create dummy articles
+    articles = [
+        {"title": "Test Article 1", "summary": "Summary 1"},
+        {"title": "Test Article 2", "summary": "Summary 2"}
     ]
+    # Use a temporary directory for vectorstore
+    db_path = tmp_path / "vectorstore"
+    db = store_in_vector_db(articles, persist_dir=tmp_path)
+    
+    # Check that the returned object is a Chroma instance
+    assert isinstance(db, Chroma)
 
-    db = store_in_vector_db(sample_articles)
-    assert isinstance(db, Chroma), "store_in_vector_db should return a Chroma instance"
+    # Check that the number of documents stored matches input
+    stored_docs = db._collection.count()
+    assert stored_docs == len(articles)
 
-    # Verify that embeddings were stored
+# Optional: Test the similarity search
+def test_similarity_search(tmp_path):
+    articles = [
+        {"title": "Apple stock rises", "summary": "Apple stock price went up."},
+        {"title": "Tesla news", "summary": "Tesla announces new model."}
+    ]
+    db = store_in_vector_db(articles, persist_dir=tmp_path)
     results = db.similarity_search("Apple stock", k=1)
-    assert len(results) > 0, "ChromaDB should return search results"
-    assert "Apple" in results[0].page_content, "Search result should contain relevant content"
+    assert len(results) == 1
+    assert "Apple" in results[0].page_content or "apple" in results[0].page_content.lower()

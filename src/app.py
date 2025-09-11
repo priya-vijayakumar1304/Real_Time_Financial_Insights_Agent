@@ -4,7 +4,7 @@ from datetime import datetime
 
 # Import from your project modules
 from src.stock_data.stock_data import get_stock_price
-from src.news_ingestion import fetch_rss_feeds, store_in_vector_db
+from src.news_ingestion.news_ingestion import fetch_rss_feeds, store_in_vector_db
 from src.rag.rag_qa import create_financial_rag
 from src.portfolio_agent.portfolio_agent import PortfolioManager
 from src.config.settings import DEFAULT_SYMBOLS, VECTOR_DB_PATH

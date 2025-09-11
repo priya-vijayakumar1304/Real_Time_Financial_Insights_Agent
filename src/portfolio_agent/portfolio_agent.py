@@ -12,5 +12,5 @@ class PortfolioManager:
             if "price" in data:
                 change = abs(data["price"] - data.get("previous_price", data["price"])) / data["price"] * 100
                 if change > threshold:
-                    alerts.append(f"{symbol} price change alert! Current price: {data['price']}")
+                    alerts.append(f"{symbol} price alert! Current price: {data['price']}")
         return alerts

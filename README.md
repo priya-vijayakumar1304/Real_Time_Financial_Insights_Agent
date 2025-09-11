@@ -43,6 +43,7 @@ This project is an end-to-end showcase of Generative AI + Agentic AI in action.
 
 ## 3. Folder Structure
 
+```text
 Real_Time_Financial_Insights_Agent/
 │
 ├── .env

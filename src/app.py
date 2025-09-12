@@ -45,7 +45,7 @@ st.sidebar.info("Developed with LangChain, Groq, ChromaDB, Alpha Vantage, and RS
 # 1. Live Stock Prices
 # ---------------------------
 if page == "Live Stock Prices":
-    st.header("📊 Live Stock Prices")
+    st.header("Live Stock Prices")
 
     # Default symbols loaded from settings.py
     selected_symbols = st.multiselect("Select Stock Symbols", DEFAULT_SYMBOLS, default=["AAPL", "TSLA"])

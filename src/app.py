@@ -8,8 +8,9 @@ from src.news_ingestion.news_ingestion import fetch_rss_feeds, store_in_vector_d
 from src.rag.rag_qa import create_financial_rag
 from src.portfolio_agent.portfolio_agent import PortfolioManager
 from src.config.settings import DEFAULT_SYMBOLS, VECTOR_DB_PATH
+from langchain_chroma import Chroma
+from langchain_huggingface.embeddings import HuggingFaceEmbeddings
 
-from langchain.vectorstores import Chroma
 from src.utils.logging_utils import logger
 
 
@@ -104,6 +105,7 @@ elif page == "Ask AI":
     try:
         db = Chroma(
             collection_name="financial_news",
+            embedding_function=HuggingFaceEmbeddings(model_name="sentence-transformers/all-mpnet-base-v2"),
             persist_directory=VECTOR_DB_PATH
         )
     except Exception as e:

@@ -2,3 +2,10 @@ langchain
 python-dotenv
 langchain-groq
 streamlit
+ipykernel
+langchain-community
+unstructured
+langchain-text-splitters
+faiss-cpu
+langchain-huggingface
+sentence-transformers

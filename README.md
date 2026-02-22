@@ -108,12 +108,6 @@ The application will open in your browser.
 - Source attribution
 - Fast inference via Groq LLM
 
-## 📌 Limitations
-
-- Optimized for structured news websites
-- FAISS index is stored locally (not production-grade persistence)
-- Currently limited to 3 URLs
-
 ## 🔮 Future Improvements
 
 - Support PDF earnings reports
@@ -121,8 +115,3 @@ The application will open in your browser.
 - Add citation formatting
 - Deploy on Streamlit Cloud / AWS
 - Add conversational memory
-
-
-## 📜 License
-
-This project is built for educational and research purposes.

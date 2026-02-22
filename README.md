@@ -73,7 +73,7 @@ The application uses a **Retrieval-Augmented Generation (RAG)** architecture:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/your-username/equity-news-research-tool.git
+git clone https://github.com/priya-vijayakumar1304/equity-news-research-tool.git
 cd equity-news-research-tool
 ```
 ### 2. Create a Virtual Environment
@@ -98,20 +98,7 @@ streamlit run main.py
 ```
 The application will open in your browser.
 
-## 🖥️ How to Use
-
-- Enter up to 3 financial news URLs in the sidebar.
-- Click “Process URLs” to build the vector index.
-- Wait for embeddings to be generated.
-- Enter your question in the input field.
-- View the AI-generated response along with the article source.
-
-### 💡 Example Questions
-
-- "Summarize KR Choksey's report on Tata Motors."
-- "What is the target price mentioned in the article?"
-- "What revenue growth is projected over FY23–FY25?"
-- "What valuation method is used in the report?"
+---
 
 ## 🔍 Key Features
 
